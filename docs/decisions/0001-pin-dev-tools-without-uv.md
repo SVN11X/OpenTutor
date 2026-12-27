@@ -3,7 +3,7 @@
 - Status: proposed
 - Date: 2026-11-13
 - Proposed by: Claude Code
-- Accepted by: owner
+- Accepted by: pending
 
 ## Context
 

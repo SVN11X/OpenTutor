@@ -9,4 +9,4 @@ permissions:
 
 jobs:
   release:
-    uses: SVN11X/standards/.github/workflows/release.yml@v1
+    uses: SVN11X/standards/.github/workflows/release.yml@v1.31.0

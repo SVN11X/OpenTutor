@@ -1,0 +1,24 @@
+# The content of each image. The style and the icons live in SVN11X/standards. Never edit an SVG by hand.
+# From a clone of standards: python scripts/diagrams.py build --folder ../OpenTutor/docs/images
+
+diagrams:
+  review:
+    format: compare
+    title: {es: "¿Cuándo vuelve una pregunta?", en: "When does a question come back?"}
+    alt:
+      es: "Si fallas, la pregunta vuelve en 10 minutos. Si aciertas, vuelve en 1 hora y cada vez más tarde, hasta 7 días."
+      en: "If you fail, the question comes back in 10 minutes. If you get it right, it comes back in 1 hour and each time later, up to 7 days."
+    cards:
+      - {role: problem, icon: failed, es: ["Si fallas", "en 10 minutos"], en: ["If you fail", "in 10 minutes"]}
+      - {role: ok, icon: approved, es: ["Si aciertas", "de 1 hora a 7 días"], en: ["If right", "1 hour to 7 days"]}
+
+  how-it-works:
+    format: steps
+    title: {es: "¿Cómo te pregunta?", en: "How does it ask you?"}
+    alt:
+      es: "Usas tu computador, después de un rato se abre un examen de 5 preguntas y el resultado queda guardado en tu equipo."
+      en: "You use your computer, after a while a quiz of 5 questions opens and the result is saved on your computer."
+    cards:
+      - {role: work, icon: web, es: ["Trabajas", "10 a 25 minutos"], en: ["You work", "10 to 25 minutes"]}
+      - {role: person, icon: question, es: ["Examen", "5 preguntas"], en: ["Quiz", "5 questions"]}
+      - {role: ok, icon: database, es: ["Se guarda", "en tu equipo"], en: ["Saved", "on your computer"]}

@@ -1,6 +1,6 @@
 # Identity of this repository for the standard.
 # After editing, run: python .standards/scripts/standard.py agents .
-standard: SVN11X/standards@v1.31.0
+standard: SVN11X/standards@v1.32.1
 owner: SVN11X
 name: OpenTutor-Guardian
 profile: software

@@ -1,6 +1,6 @@
 # Identity of this repository for the standard.
 # After editing, run: python .standards/scripts/standard.py agents .
-standard: SVN11X/standards@v1.31.0
+standard: SVN11X/standards@v1.32.1
 owner: SVN11X
 name: OpenTutor-Guardian
 profile: software
@@ -8,7 +8,7 @@ setup: done
 license: MIT
 content_language: es
 github:
-  description: Local-first Windows desktop agent for spaced study with surprise 5-question quizzes.
+  description: Programa para Windows que te hace preguntas de repaso mientras usas tu computador, para que no olvides lo que estudias.
   homepage: ''
   topics:
   - software

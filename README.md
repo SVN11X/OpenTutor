@@ -1,113 +1,75 @@
+[Read this page in English](README.en.md)
+
 # OpenTutor Guardian
 
-A local-first Windows desktop agent for spaced study. It lives in the system tray and, during a study
-session you chose, asks a 5-question quiz every 10 to 25 minutes of real activity. The defaults ask
-Google Cloud Professional Data Engineer questions all day, in a window that has to be answered.
+Un programa para Windows que te hace preguntas de repaso mientras usas tu computador.
 
-The panel text is in Spanish, on purpose. This README is in English.
+Es una copia modificada, en inglés un *fork*, de [OpenTutor](https://github.com/zijinz456/OpenTutor). Esta copia conserva solo el programa de escritorio. La aplicación web y su API, la puerta para otros programas, se quitaron.
 
-Derived from [OpenTutor](https://github.com/zijinz456/OpenTutor) (MIT). This repository keeps only the
-desktop agent. The web app and API were removed on purpose: everything here runs on your machine.
+![La ventana de repaso, con la pregunta 1 de 5 en español, cuatro alternativas y el botón Siguiente.](docs/gallery/08-quiz-insistent.png)
 
-## How to use it
+## La idea en un minuto
 
-1. Install it (see Install below) or run it from source. A tray icon appears next to the clock.
-2. In Ajustes, check that the question bank is found, or pick its folder. Then turn on "Todo el día".
-   From then on the session starts by itself when you sign in to Windows and renews at midnight.
-   Without "Todo el día", press "Iniciar estudio (60 min)". Nothing starts before one of the two.
-3. Study as usual. After 10 to 25 minutes of real activity the quiz opens on top of your work and
-   comes back until you answer all 5 questions. It waits while a full-screen app or a presentation is on.
-4. Pause, End, Emergency and Exit are always in the tray menu. Emergency also drops the pending quiz.
+Estudias para el examen Professional Data Engineer de Google Cloud. Te propones repasar, pero pasan las horas y no lo haces.
 
-## What works today
+1. **▶️ Empieza.** Tú inicias una sesión de estudio. Antes de eso no pasa nada.
+2. **⏱️ Trabaja.** El programa cuenta solo el tiempo en que usas el computador.
+3. **❓ Responde.** Cada 10 a 25 minutos se abre un examen de 5 preguntas.
+4. **🔁 Repasa.** Las que fallas vuelven antes.
 
-- Tray icon with Open panel, Start session, Pause, End, Emergency, Exit. One instance per user.
-- Closing the window hides it to the tray. If the tray icon cannot be created, closing exits.
-- All-day mode, schedule and pending quiz survive a restart. The clock counts only real activity and
-  stops while the computer is suspended or the screen is locked.
-- Ajustes, "Qué te pregunto": question set, source, exam domains, minutes between quizzes, bank folder.
-- Spaced repetition: wrong answers come back after 10 minutes, right ones after 1 hour up to 7 days.
-- Insistent quiz window, on by default, with a checkbox to turn it off.
-- Optional autostart, reversible, current user only.
-- Ollama (a program that runs language models on your own computer) is optional and used only when you
-  pick it.
-- Questions from an unreviewed source are always practice and never count as a certified pass.
-- Panel tabs: Hoy, Tareas, Evidencia, Repasos, Progreso, Ajustes. Status uses icon and text, not only color.
-- Practical tasks you write by hand (Tareas tab). Hand in a PowerPoint, Markdown or PDF file and a deterministic
-  rubric checks it (Evidencia tab), followed by three short questions about your own file, called the defense. Safe reading: no macros, no
-  active content, no rendering.
+La ventana del examen queda encima y vuelve si la cierras. Siempre puedes salir desde el icono junto al reloj, con **Emergencia** o **Salir**.
 
-## What does not exist yet
+## Palabras que vas a encontrar
 
-No app or website blocking. The installer is not signed yet, so Windows warns about an unknown publisher. Guardian and FocoLocal, the author's
-separate site limiter, are independent apps (decision 0010), so a validated task gives no leisure credit, meaning no permission for free time. PDF text cannot be read reliably, so a PDF with required terms goes to review.
-See `docs/` for the usage guide, design notes and audits.
+| Palabra | Qué significa |
+| --- | --- |
+| Sesión de estudio | El período en que el programa puede preguntarte. |
+| Banco de preguntas | La carpeta de donde salen las preguntas. |
+| Instalador | El archivo que deja el programa listo en tu equipo. |
+| Terminal | La ventana donde se dan órdenes con texto. |
 
-## Run (Windows PowerShell, from the repository root)
+## Inicio rápido
 
-```
+1. Baja `OpenTutorGuardian-Setup-0.5.0.exe` de la [versión publicada](https://github.com/SVN11X/OpenTutor/releases/latest) y ábrelo.
+2. El instalador no está firmado. Si Windows lo detiene, elige **More info** y luego **Run anyway**.
+3. Abre el panel desde el icono junto al reloj y pulsa **Iniciar estudio (60 min)**.
+
+Sin un banco propio usa 10 preguntas de respaldo. Para tener más, descarga [GCP_Data_Engineer_Fieldnotes](https://github.com/SVN11X/GCP_Data_Engineer_Fieldnotes) y elige su carpeta en **Ajustes**.
+
+Para usar el código necesitas [Python](https://www.python.org/downloads/) 3.11 o superior. Escribe esto en una terminal, desde la carpeta del proyecto:
+
+```powershell
 .\scripts\run-dev.ps1
-.\scripts\run-dev.ps1 -Hidden
-.\scripts\run-dev.ps1 -TestsOnly
 ```
 
-`run-dev.ps1` runs the tests, then starts the panel. `-Hidden` starts it in the tray only and
-`-TestsOnly` runs the tests.
+Primero corren las pruebas y después se abre el panel.
 
-Requires Python 3.11 or newer with tkinter. The app has no third-party packages. No network except the
-optional local Ollama at `127.0.0.1:11434`. No telemetry.
+## Un paso más: qué pasa por dentro
 
-## Screenshots without opening the app
+![Usas tu computador, después de un rato se abre un examen de 5 preguntas y el resultado queda guardado en tu equipo.](docs/images/how-it-works.es.svg)
 
-See [docs/gallery](docs/gallery/README.md): 16 states of the panel and the quiz windows as a user sees
-them. Regenerate the images after an interface change:
+Usas tu computador, después de un rato se abre un examen de 5 preguntas y el resultado queda guardado en tu equipo. No mira tu pantalla, tus teclas ni tu audio.
 
-```
-python scripts/gallery.py
-```
+![Si fallas, la pregunta vuelve en 10 minutos. Si aciertas, vuelve en 1 hora y cada vez más tarde, hasta 7 días.](docs/images/review.es.svg)
 
-It opens the real panel with throwaway data and a sample bank, invisible and without taking focus, and
-captures only Guardian's own windows. `--bank FOLDER` previews a real bank into `build\gallery\`, which git
-ignores. Every pull request also builds the gallery on GitHub Actions as the `gallery` artifact.
+Si fallas, la pregunta vuelve en 10 minutos. Si aciertas, vuelve en 1 hora y cada vez más tarde, hasta 7 días.
 
-## Build an installer
+## Para profundizar
 
-From the repository root, in Windows PowerShell with Python 3.11 and Inno Setup 6 installed:
+Estos documentos están en inglés.
 
-```
-.\scripts\build-installer.ps1
-```
+| Si quieres | Lee |
+| --- | --- |
+| Ver todo lo que hace y lo que falta | [Referencia](docs/reference.md) |
+| Usarlo paso a paso | [Guía de uso](docs/usage.md) |
+| Ver todas las pantallas | [Galería](docs/gallery/README.md) |
+| Saber qué datos guarda | [Privacidad](docs/privacy.md) |
+| Entender el código | [Cómo funciona](docs/how-it-works.md) |
 
-The installer lands in `dist\installer\`. It installs for the current user only and has a normal uninstaller.
+## Contribuir
 
-## Install
+Lee la [guía para contribuir](CONTRIBUTING.md) antes de proponer un cambio.
 
-Run `OpenTutorGuardian-Setup-0.5.0.exe`. It needs no administrator rights and installs to
-`%LOCALAPPDATA%\Programs\OpenTutorGuardian`. If Windows SmartScreen stops it, choose "More info" and then
-"Run anyway". Your results and settings stay in `%LOCALAPPDATA%\OpenTutorGuardian`, also after an
-uninstall. Uninstall from Windows Settings, Apps, like any other program.
-It is not signed yet, so Windows shows "Unknown publisher". See `docs/decisions/0006-windows-installer-and-code-signing.md`.
+## Licencia
 
-## Standard
-
-This repository follows SVN11X/standards@v1. Install the development tools, then run the check from the
-repository root:
-
-```
-python -m pip install -r requirements-dev.txt
-python -m pip install -e .
-python -m unittest discover -s tests
-```
-
-Goals and non-goals are in `docs/goals.md`.
-
-## Privacy and safety
-
-Full policy: `docs/privacy.md`.
-
-Data stays in `%LOCALAPPDATA%\OpenTutorGuardian` (one SQLite file with results, session, tasks and evidence). Guardian does
-not watch keys, screen, audio or window titles. The emergency button and Exit are always visible.
-
-## License
-
-MIT. See `LICENSE`.
+Usa la licencia [MIT](LICENSE), que permite usarlo y modificarlo. El archivo conserva el aviso del autor original de OpenTutor y el de las modificaciones.
